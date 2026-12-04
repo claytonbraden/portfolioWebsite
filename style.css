@@ -1,287 +1,127 @@
-/* Styles for home page */
-/* Global styles for the entire website */
-/* Reset default margin and set a background color and font for the body */
-
-/* Sidebar */
-/* Sidebar */
-/* Sidebar */
-.sidebar {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    width: 50px;
-    height: calc(100vh - 40px);
-
-    background: white;
-    border-radius: 18px;
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,0.12),
-        0 4px 10px rgba(0,0,0,0.06);
-
-    overflow: hidden;
-    transition: width 0.3s ease;
-    z-index: 1000;
-
-    display: flex;
-    flex-direction: column;
-    padding-top: 15px;
-}
-
-/* Expanded sidebar */
-.sidebar.open {
-    width: 240px;
-}
-
-/* Toggle button */
-#toggle-btn {
-    background: none;
-    border: none;
-    font-size: 1.6rem;
-    cursor: pointer;
-    padding: 15px 20px;
-    color: #1e293b;
-    text-align: left;
-}
-
-/* Sidebar links */
-.sidebar a {
-    display: block;
-    padding: 16px 20px;
-
-    color: #1e293b;
-    text-decoration: none;
-
-    font-weight: 600;
-    font-size: 1rem;
-
-    border-radius: 10px;
-    margin: 4px 10px;
-
-    transition: all 0.2s ease;
-}
-
-/* hidden by default */
-.sidebar-links {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(-10px);
-    transition: all 0.2s ease;
-    display: block;
-    margin: 6px 10px;
-}
-
-/* show when sidebar is open */
-.sidebar.open .sidebar-links {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-/* Hover effect */
-.sidebar a:hover {
-    background: #f1f5f9;
-    color: #0f172a;
-}
-
-/* Active click effect */
-.sidebar a:active {
-    transform: scale(0.98);
-}
-
-.main-content {
-    margin-left: 100px;
-    transition: margin-left 0.3s ease;
-}
-
-.main-content.shifted {
-    margin-left: 200px;
-}
-
-/* Add spacing below titles */
-
-h1 {
-    margin-bottom: 20px;
-    font-size: 2.5rem;
-    font-weight: 700;
-}
-
-body {
-    margin: 4px;
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color:white;
-}
-/* Styles for the navigation bar */
-/* Use CSS Grid to create a responsive layout for the navigation links */
-/* The grid will automatically adjust the number of columns based on the available space, with a minimum width of 250px for each link and a maximum of 1fr (fraction of the available space) */
-/* Add a gap of 1.5rem between the links, padding around the nav, and center it with a max width of 1200px and auto margins */
-
-nav {
-    display: block;
-    padding: 1.5rem;
-    background: #334155;
-    color: #38bdf8;
-    text-decoration: none;
-    border-radius: 12px;
-    transition: 0.2s ease;
-    font-weight: 500;
-    transform: translateY(-5px);
-}
-
-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    padding: 3rem;
-    max-width: 1200px;
-    margin: auto;
-}
-
-nav a {
-    display: block;
-    padding: 1.5rem;
-
-    background: #1e293b;
-    color: white;
-
-    text-decoration: none;
-    border-radius: 12px;
-
-    font-weight: 600;
-    transition: 0.2s ease;
-}
-
-nav a:hover {
-    transform: translateY(-5px);
-    background: #334155;
-    color: #38bdf8;
-}
-
-/* Styles for the circular image */
-.page-container {
-  display: flex;                  /* Activates Flexbox layout */
-  justify-content: center;         /* Centers the image horizontally */
-  align-items: center;             /* Centers the image vertically */
-  min-height: 100vh;               /* Makes container fill the entire browser height */
-}
-
-.hero-section {
-    display: flex;
-    align-items: center;
-    padding: 40px;
-    gap: 40px;
-}
-
-.profile-pic {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;      /* Makes image circular */
-    object-fit: cover;       /* Prevents image distortion */
-    padding: 10px;           /* Space around image */
-    border: 3px solid #ddd;  /* Optional border */
-    flex-shrink: 0;
-    margin-left: 75px
-}
-
-.hero-text {
-    max-width: 700px;
-}
-
-.hero-text h1 {
-    margin-bottom: 15px;
-}
-
-.hero-text p {
-    line-height: 1.6;
-    font-size: 1.1rem;
-}
-
-.projects-title {
-    padding: 30px 40px 20px;
-    font-size: 3.5rem;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-/* Styles for the project sections */
-.project-container{
-    display:flex;
-    gap:30px;
-    max-width:1400px;
-    margin:auto;
-    padding:40px;
-}
-
-/* Styles for the project content and milestones sections */
-/* Modernize the project content section with a white background, rounded corners, padding, and a subtle box shadow for depth. Use a clean font and increase line spacing for better readability. */
-
-.project-content {
-    flex: 3;
-    background: white;
-    color: #1e293b;
-    padding: 40px;
-    border-radius: 16px;
-
-    box-shadow:
-        0 10px 25px rgba(0,0,0,0.08),
-        0 4px 10px rgba(0,0,0,0.04);
-
-    line-height: 1.8;
-    font-size: 1.05rem;
-}
-
-.milestones{
-    flex:1;
-    position:sticky;
-    top:20px;
-    height:fit-content;
-
-    background:white;
-    color:black;    
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
-}
-
-.milestone{
-    padding:12px;
-    color:black;   
-    margin-bottom:10px;
-    border:1px solid #ddd;
-    border-radius:8px;
-}
-
-.completed{
-    background:#e8ffe8;
-}
-
-/*Media formatting
-
-.milestone {
-    padding: 20px;
-    margin-bottom: 24px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
-.milestone figure {
-    margin: 20px 0;
-}
-
-.milestone img,
-.milestone video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-}
-
-.milestone figcaption {
-    margin-top: 8px;
-    font-size: 0.9rem;
-    color: #666;
-}
+.milestones > h2 { font-size: 2rem; }
 
 .milestone h3 {
-    margin-top: 0;
+    font-size: 1.45rem;
+    line-height: 1.35;
+    margin: 0 0 0.45rem;
+}
+
+.milestone p,
+.milestone li {
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+
+.milestone > p { margin: 0.35rem 0 0.65rem; }
+
+/* Section 1: reduce the displayed size of both labeled-frame images. */
+.milestone-images {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.milestone-images figure {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+}
+
+.milestone-images img {
+    display: block;
+    width: 66%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Video spacing is intentionally tight between the label/description and player. */
+.milestone-video {
+    margin: 0.55rem 0 0.85rem;
+}
+
+.milestone-video > p {
+    margin: 0 0 0.25rem;
+}
+
+.milestone-video video {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+}
+
+.vimeo-embed {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    position: relative;
+}
+
+.vimeo-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Preserve the original aspect ratios of the Vimeo videos. */
+.vimeo-wide { aspect-ratio: 2.347; }
+.vimeo-standard { aspect-ratio: 1.78; }
+.vimeo-court { aspect-ratio: 1.956; }
+
+.completed { background: #e8ffe8; }
+
+.journal details {
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 6px;
+    margin: 0.6rem 0;
+    padding: 0.1rem 1rem;
+}
+
+.journal summary {
+    cursor: pointer;
+    padding: 0.6rem 0;
+    font-weight: 600;
+}
+
+.journal summary .week-date {
+    display: inline-block;
+    min-width: 9.5rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.journal ul { margin: 0.2rem 0 1rem 1.2rem; }
+.journal li { margin: 0.35rem 0; }
+
+.video-frame {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-width: 960px;
+}
+
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 800px) {
+    .vimeo-embed,
+    .milestone-video video {
+        width: 100%;
+    }
+
+    .milestone-images img { width: 66%; }
+
+    .milestone { padding: 0.75rem; }
+
+    .milestone h3 { font-size: 1.25rem; }
+
+    .project-container { padding: 1rem; }
+
+    .project-content { padding: 1.25rem; }
 }

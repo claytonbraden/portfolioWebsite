@@ -1,10 +1,12 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
+    <html lang="en">
     <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pickleball Computer Vision - Supervised Machine Learning</title>
 
     <link rel="stylesheet" href="../style.css">
+
 
     </head>
 
@@ -30,13 +32,16 @@
         <strong>Project Description:</strong>
         <p>
             Developing a supervised machine learning system for
-            pickleball computer vision, focusing on ball detection
-            and tracking. The project explores CNNs and transfer
-            learning to identify the ball during gameplay.
+            pickleball computer vision. The project fine-tunes a YOLOv8
+            detector to find the ball in match footage, maps the ball's
+            position onto a simulated top-down court, and counts paddle
+            hits from its trajectory. It started as an exploration of CNNs
+            and transfer learning for ball detection and grew into a full
+            pipeline from raw video to a hit count.
         </p>
 
         <strong>Languages / Libraries:</strong>
-        <p>Python, OpenCV, YOLOv8</p>
+        <p>Python, OpenCV, YOLOv8 (Ultralytics), PyTorch, NumPy, pandas, Matplotlib</p>
 
         <p>
             GitHub Repository:
@@ -87,10 +92,227 @@
             </video>
         </div>
     </div>
+
+    <div class="milestone">
+        <h3>Milestone 2: Comparing the Baseline and Fine-Tuned YOLO Models</h3>
+        <p>
+            Established baseline ball-detection performance with a pretrained YOLOv8 model,
+            then fine-tuned the detector using a labeled pickleball dataset. Compared both
+            models on the same match footage to evaluate how fine-tuning changed ball detection.
+        </p>
+
+        <div class="milestone-video">
+            <p><strong>Baseline YOLO Model</strong></p>
+            <div class="vimeo-embed vimeo-wide">
+                <iframe
+                    src="https://player.vimeo.com/video/1252655040?autopause=0&amp;player_id=0&amp;app_id=58479"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title="clip_032_baseline_HitCounter_BallPlotting"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="milestone-video">
+            <p><strong>Ball Tracking Side-by-Side Comparison</strong></p>
+            <div class="vimeo-embed vimeo-standard">
+                <iframe
+                    src="https://player.vimeo.com/video/1252655294?autopause=0&amp;player_id=0&amp;app_id=58479"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title="side_by_side_trimmed.mp4"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="milestone">
+        <h3>Milestone 3: Court Mapping and Camera-View Calibration</h3>
+        <p>
+            Developed a calibration process to map image coordinates onto a simulated,
+            top-down pickleball court. Rather than relying on one fixed mapping, sampled
+            reference frames from different camera views and clicked known court locations,
+            including corners, kitchen lines, and center lines. The program matches each
+            video frame to the appropriate reference view so the court mapping can adapt
+            when the camera angle or zoom changes.
+        </p>
+
+        <div class="milestone-video">
+            <p><strong>Court Mapping Demonstration</strong></p>
+            <div class="vimeo-embed vimeo-court">
+                <iframe
+                    src="https://player.vimeo.com/video/1252655176?autopause=0&amp;player_id=0&amp;app_id=58479"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title="Court Mapping Video"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="milestone">
+        <h3>Milestone 4: Ball Plotting on a Top-Down Court</h3>
+        <p>
+            Connected the fine-tuned ball detector to the court-mapping system. The detected
+            ball's image coordinates are transformed into court coordinates and plotted on
+            a simulated overhead view, showing the ball's recent path and bounce locations.
+            Because the calibration is based on the court surface, airborne ball positions
+            can be slightly offset, while bounce locations map more accurately.
+        </p>
+
+        <h3>Milestone 5: Rule-Based Hit Counter and Full Pipeline</h3>
+        <p>
+            Built a hit counter that analyzes the ball's tracked trajectory rather than
+            relying on a separate hit-classification model. It looks for sudden changes in
+            velocity and direction along the court to distinguish paddle hits from other
+            movement. Evaluated the counter across 63 point clips, comparing its counts
+            against hand-labeled results. The final demonstration combines the court-view
+            detector, ball plotting, and running hit counter in one video.
+        </p>
+
+        <div class="milestone-video">
+            <p><strong>Final Fine-Tuned Model — Court View Detector, Ball Plot, and Hit Counter</strong></p>
+            <div class="vimeo-embed vimeo-wide">
+                <iframe
+                    src="https://player.vimeo.com/video/1252655039?autopause=0&amp;player_id=0&amp;app_id=58479"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title="clip_032_finalModel_HitCounter_BallPlotting"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <p><strong>What the final video shows:</strong></p>
+        <ul>
+            <li>Left: the original clip with court lines projected onto it and a red ring around the detected ball.</li>
+            <li>Right: a top-down court showing the ball's recent path, with white rings marking bounces.</li>
+            <li>Top left: the time and the calibrated camera view matched to the frame. A red border indicates that no reference view matched, so the ball is not plotted.</li>
+            <li>Top center: the running rally count, which increments at each detected hit and displays the most recent hit number and time.</li>
+        </ul>
+    </div>
+
+    <script src="https://player.vimeo.com/api/player.js"></script>
+</section>
+
+<section class="milestones journal">
+    <h2>Weekly Journal</h2>
+    <p>What I worked on each week of the project, oldest first. Click a week to open it.</p>
+
+    <details>
+        <summary><span class="week-date">Summer 2026</span>Groundwork before the proposal</summary>
+        <ul>
+            <li>Built a labeling tool that lets me draw a box around the ball in a frame and saves it to a CSV file.</li>
+            <li>Built a small app for marking the in-play and out-of-play times in a match video.</li>
+            <li>Wrote a script that extracts every fifth frame from the in-play parts of a video.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Sept 14</span>Project proposal</summary>
+        <ul>
+            <li>Wrote and submitted the proposal (Sept 18): detect a pickleball reliably, with a final goal of beating the stock YOLOv8 model.</li>
+            <li>Defined how I would judge success: baseline metrics for YOLOv8 (detection rate, miss rate, false positives, and speed), a labeled dataset of 1,000 to 2,000 frames from three or four matches, a trained model, and a comparison against the baseline.</li>
+            <li>Listed the risks (the ball is small and fast, labeled data is limited, computing power is limited) and how I would reduce them.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Weeks of Sept 21 and Sept 28</span>Building the dataset</summary>
+        <ul>
+            <li>Labeled frames from three matches (Johns-Tardio, Sock-Hovenir, and Waters-Bright) with different courts, lighting, and camera angles.</li>
+            <li>Skipped frames where the ball was not visible or too blurry instead of guessing.</li>
+            <li>Ended with about 2,500 frames, 1,980 of them with a labeled ball.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Oct 5</span>Baseline results with YOLOv8 (Milestone 1)</summary>
+        <ul>
+            <li>Ran the pretrained YOLOv8x model, using its generic "sports ball" class, on my labeled frames.</li>
+            <li>Wrote an evaluation script that reports precision, recall, F1, average precision, false positives per frame, how far each detection is from my labeled ball, and recall by ball size.</li>
+            <li>Because the boxes are so small that being off by a few pixels ruins an overlap score, I also added matching based on the distance between centers.</li>
+            <li>Milestone 1 complete: a labeled dataset and baseline results.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Oct 12</span>Setting up fine-tuning</summary>
+        <ul>
+            <li>Finished the Johns-Tardio labels and downloaded smaller YOLO models (YOLOv8m and YOLO26n) to try.</li>
+            <li>Wrote the training script to fine-tune a pretrained model: an input size of 1280 so the small ball does not disappear, a batch size of 8 to fit in 12 GB of GPU memory, and early stopping.</li>
+            <li>Started the first training runs.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Oct 19</span>The first fine-tuned model</summary>
+        <ul>
+            <li>Built the training and validation sets. The first 80% of each video went to training and the last 20% to validation, with a two-second gap so nearly identical neighboring frames do not leak between them (1,551 training and 397 validation frames).</li>
+            <li>Trained YOLOv8m on the dataset and compared it against the baseline in a results table.</li>
+            <li>Made a side-by-side video to compare the models on the same footage.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Weeks of Oct 26 and Nov 2</span>Comparison video and a rally-counter prototype</summary>
+        <ul>
+            <li>Refined the side-by-side comparison script.</li>
+            <li>Prototyped a rally counter.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Nov 9</span>Teaching the model what "no ball" looks like, and a test set</summary>
+        <ul>
+            <li>To reduce false detections, I added negative frames: images with no ball that the model should ignore.</li>
+            <li>A frame I skipped while labeling is not proof that there is no ball, so I only kept a skipped frame if it was at least about 0.3 seconds from any labeled frame. I then looked through a sample and removed the 13 frames where I could see a ball. That left 140 negative frames.</li>
+            <li>Trained version 1.3 with the negative frames.</li>
+            <li>Built a separate test set from a video the model had never seen: 732 frames with a ball and 218 frames I marked as "no ball".</li>
+            <li>Updated the evaluation to count false positives on empty frames and to score unseen footage. On the validation frames the fine-tuned model reached a precision of 0.987 and a recall of 0.972 at a confidence of 0.25.</li>
+            <li>Made the first attempts at turning the ball's image X/Y into a position on an aerial court view. The videos were not good enough to post.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Nov 16</span>Court mapping and ball plotting</summary>
+        <ul>
+            <li>The hard part was converting the ball's X/Y in the image into a position on a top-down court. A single fixed mapping breaks whenever the camera view changes.</li>
+            <li>New approach: I sampled about 10 frames, clicked known court points on each (corners, kitchen lines, and center lines), and let the program match every video frame to those reference frames to choose the right aerial view.</li>
+            <li>Plotted the ball's position for every frame on a simulated court. A ball in the air is drawn a little off, because the mapping is exact only on the ground (bounces map accurately), and there are glitches in frames where the court is not where the references expect. Overall the plotting works well and looks accurate.</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary><span class="week-date">Week of Nov 23</span>Counting hits</summary>
+        <ul>
+            <li>Designed a rule-based hit counter that works from the ball's track instead of a trained model. It looks for sudden changes in the ball's velocity (a paddle hit or a bounce) and counts a hit wherever the ball's direction along the court flips.</li>
+            <li>Cut a match into 63 point clips (834 seconds in total) and counted every hit by hand, 689 in all.</li>
+            <li>Built scripts that track the ball in every clip, count the hits, and score the counts against mine.</li>
+        </ul>
+    </details>
+
+    <details open>
+        <summary><span class="week-date">Week of Nov 30</span>Wrap-up: final video, scoring, and report</summary>
+        <ul>
+            <li>Ran all 63 clips through the full pipeline and compared the detected hit counts with my hand counts.</li>
+            <!-- ADD: your full-set score from scoreHits (exact-match rate, within one hit, mean absolute error). -->
+            <li>Picked a 52-second rally (about 39 hits) for the final video. The detector came within one hit of my count.</li>
+            <li>Built the final video: the clip with the court lines drawn on it, the top-down court with the ball's path, a box showing the time and camera view, and a box with a running hit count that goes up at each detected hit.</li>
+            <li>Wrote the final report and updated this page.</li>
+        </ul>
+    </details>
 </section>
 
 
-</div>
     </div>
 <script src="../script.js"></script>
     </body>
+    </html>
