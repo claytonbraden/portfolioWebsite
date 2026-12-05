@@ -317,3 +317,120 @@ nav a:hover {
 
     .project-content { padding: 1.25rem; }
 }
+/* ==========================================================
+   Project detail sections (Implementation, Reward Design,
+   Results, Summary Video) - used on bipedalWalker.html
+   ========================================================== */
+
+/* Same width and side padding as .project-container so the cards line up */
+.project-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+}
+
+/* Full-width white card, matching .project-content */
+.project-section {
+    background: white;
+    color: #1e293b;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.project-section h2 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 3px solid #38bdf8;
+}
+
+.project-section h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.35rem;
+    color: #0f172a;
+}
+
+.project-section ul { margin: 0.4rem 0 1rem 1.2rem; padding: 0; }
+.project-section li { margin: 0.3rem 0; }
+
+.project-section code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* Side-by-side PPO / SAC cards */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.compare-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #38bdf8;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+}
+
+.compare-card h3 { margin-top: 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+
+.project-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.97rem;
+    line-height: 1.5;
+}
+
+.project-table th,
+.project-table td {
+    border: 1px solid #e2e8f0;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.project-table th {
+    background: #1e293b;
+    color: white;
+    font-weight: 600;
+}
+
+.project-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+.project-table ul { margin: 0 0 0 1.1rem; }
+
+/* Values still to fill in from training logs */
+.todo {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0 0.35rem;
+    border-radius: 4px;
+    font-style: italic;
+}
+
+/* BipedalWalker summary video aspect ratio (uses .vimeo-embed above) */
+.vimeo-bipedal { aspect-ratio: 1.3455; }
+
+@media (max-width: 800px) {
+    .project-details { padding: 0 1rem 1rem; }
+    .project-section { padding: 1.25rem; }
+    .project-section h2 { font-size: 1.6rem; }
+    .compare-grid { grid-template-columns: 1fr; }
+}

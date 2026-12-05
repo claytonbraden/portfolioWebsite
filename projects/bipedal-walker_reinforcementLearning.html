@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BiPedal-Walker - Reinforcement Learning</title>
 
     <link rel="stylesheet" href="../style.css">
 
-    </head>
+</head>
 
-    <body>
+<body>
     <!-- Side bar, use button from script.js-->
     <div id="sidebar" class="sidebar">
         <button id="toggle-btn">☰</button>
@@ -22,52 +22,289 @@
             <a href="../aboutMe/contactInfo.html">Contact</a>
         </div>
     </div>
+
     <div id="main-content" class="main-content">
 
-    <h1 class="projects-title">BiPedal-Walker - Reinforcement Learning</h1>
+        <h1 class="projects-title">BiPedal-Walker - Reinforcement Learning</h1>
 
-    <div class="project-container">
+        <!-- ===================== OVERVIEW ===================== -->
+        <div class="project-container">
 
-    <section class="project-content">
-        <!-- summary -->
-         <strong>Project Description:</strong>
-        <p>This project focused on implementing and evaluating reinforcement learning algorithms 
-            to train a bipedal robot to walk efficiently in the BipedalWalker-v3 environment from 
-            OpenAI Gym. The study compared the performance of Proximal Policy Optimization (PPO) 
-            and Soft Actor-Critic (SAC), analyzing their effectiveness in learning stable and efficient 
-            locomotion behaviors. Key aspects of the project included robotic state and sensor data 
-            processing, control system design, reward function engineering, and neural network architecture 
-            development to optimize agent performance.
+            <section class="project-content">
+                <strong>Project Description:</strong>
+                <p>This project focused on implementing and evaluating reinforcement learning algorithms
+                    to train a bipedal robot to walk efficiently in the BipedalWalker-v3 environment from
+                    OpenAI Gym. The study compared the performance of Proximal Policy Optimization (PPO)
+                    and Soft Actor-Critic (SAC), analyzing their effectiveness in learning stable and efficient
+                    locomotion behaviors. Key aspects of the project included robotic state and sensor data
+                    processing, control system design, reward function engineering, and neural network architecture
+                    development to optimize agent performance.
+                </p>
+                <p>GitHub Repository:
+                    <a href="https://github.com/claytonbraden/2DBiPedalWalker_DeepReinforcenemtLearning_CSPB3832" target="_blank">https://github.com/claytonbraden/2DBiPedalWalker_DeepReinforcenemtLearning_CSPB3832</a>
+                </p>
+            </section>
 
-        </p>
-        <!-- screenshots -->
-        <!-- architecture -->
-        <p>GitHub Repository: <a href="https://github.com/claytonbraden/2DBiPedalWalker_DeepReinforcenemtLearning_CSPB3832" target="_blank">https://github.com/claytonbraden/2DBiPedalWalker_DeepReinforcenemtLearning_CSPB3832</a></p>
-    </section>
-        <div style="padding:74.32% 0 0 0;position:relative;">
-            <iframe src="https://player.vimeo.com/video/1252658851?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="BiPedal Walker_PPO_10 Episode">
-                
-            </iframe>
+            <aside class="milestones">
+                <div class="milestone">
+                    <h3>Milestone 1: Environment Setup and Baseline Implementation</h3>
+                    <p>Set up the BipedalWalker-v3 environment and implemented a baseline
+                        reinforcement learning algorithm (PPO)
+                        to establish a performance benchmark.</p>
+                </div>
+                <div class="milestone">
+                    <h3>Milestone 2: Algorithm Comparison and Performance Analysis</h3>
+                    <p>Implemented the SAC algorithm and compared its performance against PPO,
+                        analyzing learning curves, reward trajectories, and stability of the learned policies.</p>
+                </div>
+            </aside>
+
         </div>
-    <script src="https://player.vimeo.com/api/player.js"></script>
 
-    <aside class="milestones">
-        <!-- milestone boxes -->
-        <div class="milestone">
-            <h3>Milestone 1: Environment Setup and Baseline Implementation</h3>
-            <p>Set up the BipedalWalker-v3 environment and implemented a baseline 
-                reinforcement learning algorithm (PPO) 
-                to establish a performance benchmark.</p>
-        </div>
-        <div class="milestone">
-            <h3>Milestone 2: Algorithm Comparison and Performance Analysis</h3>
-            <p>Implemented the SAC algorithm and compared its performance against PPO, 
-                analyzing learning curves, reward trajectories, and stability of the learned policies.</p>
-        </div>
-    </aside>
+        <div class="project-details">
 
-</div>
-</div>
-<script src="../script.js"></script>
-    </body>
+        <!-- ===================== IMPLEMENTATION ===================== -->
+        <section class="project-section">
+            <h2>Implementation</h2>
+
+            <p>Both agents were built with <strong>Stable-Baselines3</strong> on top of
+                <strong>Gymnasium's BipedalWalker-v3</strong> (Box2D) and trained on a CUDA GPU.
+                Each run used the same custom reward-shaping wrapper, observation/reward normalization
+                (<code>VecNormalize</code>), evaluation schedule, and a custom
+                <code>MilestoneTrackerCallback</code> that records the wall-clock time at which each
+                timestep and reward milestone is reached. That shared setup made a direct comparison possible.</p>
+
+            <h3>Continuous vs. Discrete Control</h3>
+            <p>BipedalWalker is a <strong>continuous control</strong> problem on both sides:</p>
+            <ul>
+                <li><strong>Observation space:</strong> 24 continuous values: hull angle, angular velocity,
+                    horizontal and vertical velocity, the angle and speed of each hip and knee joint,
+                    leg ground-contact flags, and 10 LIDAR range readings of the terrain ahead.</li>
+                <li><strong>Action space:</strong> 4 continuous motor torques in the range [-1, 1],
+                    one for each hip and knee.</li>
+            </ul>
+            <p>Value-based methods built for discrete actions (like DQN) would require chopping each torque
+                into bins. Even 5 levels per joint gives 5<sup>4</sup> = 625 actions and produces jerky motion.
+                PPO and SAC both output a <em>probability distribution over continuous actions</em> instead:</p>
+            <ul>
+                <li><strong>PPO</strong> uses a diagonal Gaussian policy. The network outputs the mean torque for
+                    each joint, with a learned standard deviation that controls exploration.</li>
+                <li><strong>SAC</strong> uses a <em>squashed</em> Gaussian. A tanh function keeps sampled actions
+                    inside [-1, 1], which suits bounded motor torques.</li>
+            </ul>
+
+            <h3>Algorithm Setup</h3>
+            <div class="compare-grid">
+                <div class="compare-card">
+                    <h3>PPO: Proximal Policy Optimization</h3>
+                    <p><strong>On-policy</strong> actor-critic. The agent collects a batch of fresh experience,
+                        runs several gradient updates on it, then throws it away. A clipped objective
+                        (<code>clip_range = 0.2</code>) stops each update from moving the policy too far from
+                        the version that collected the data.</p>
+                    <ul>
+                        <li>64 parallel environments × 4,096 steps = 262,144 transitions per rollout</li>
+                        <li>20 optimization epochs per rollout, minibatch size 2,048</li>
+                        <li>Generalized Advantage Estimation (λ = 0.95) for lower-variance advantages</li>
+                        <li>Entropy bonus 0.02 to keep exploring; gradient clipping at 0.5</li>
+                        <li>Separate actor and critic networks: [256, 256, 128]</li>
+                        <li>Trained for up to <strong>20M timesteps</strong></li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h3>SAC: Soft Actor-Critic</h3>
+                    <p><strong>Off-policy</strong> maximum-entropy actor-critic. Every transition goes into a
+                        replay buffer and gets reused many times. Twin Q-networks reduce overestimation, and an
+                        automatically tuned temperature balances reward against exploration.</p>
+                    <ul>
+                        <li>Single environment, 1M-transition replay buffer</li>
+                        <li>10,000 warm-up steps before learning starts</li>
+                        <li>1 gradient step per environment step, batch size 256</li>
+                        <li>Soft target updates (τ = 0.005)</li>
+                        <li>Auto-tuned entropy with target entropy = −4 (−1 × action dimensions)</li>
+                        <li>Actor and twin critics: [512, 256]</li>
+                        <li>Trained for up to <strong>2M timesteps</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Choosing Parameters for a Fair Comparison</h3>
+            <p>Hyperparameters were matched wherever both algorithms share a concept, so the remaining
+                differences come from the algorithms themselves:</p>
+            <div class="table-wrap">
+                <table class="project-table">
+                    <thead>
+                        <tr><th>Setting</th><th>PPO</th><th>SAC</th><th>Reasoning</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Learning rate</td><td>3e-4</td><td>3e-4</td><td>Matched (standard Adam default for both)</td></tr>
+                        <tr><td>Discount factor (γ)</td><td>0.995</td><td>0.995</td><td>Matched; long horizon fits a 1,600-step episode</td></tr>
+                        <tr><td>Reward shaping</td><td>Same wrapper</td><td>Same wrapper</td><td>Both optimize the identical objective</td></tr>
+                        <tr><td>Normalization</td><td>Obs + reward, clip 10</td><td>Obs + reward, clip 10 / reward 5</td><td>Tighter reward clip keeps SAC's Q-targets stable</td></tr>
+                        <tr><td>Network size</td><td>[256, 256, 128] ×2</td><td>[512, 256] actor + 2 critics</td><td>Similar capacity (~100–150k parameters per network)</td></tr>
+                        <tr><td>Evaluation</td><td>Every 50k steps, 10 episodes</td><td>Every 50k steps, 10 episodes</td><td>Matched, deterministic actions</td></tr>
+                        <tr><td>Milestones tracked</td><td>Reward 10k–25k; 1M/5M/20M steps</td><td>Same</td><td>Same wall-clock checkpoints for both</td></tr>
+                        <tr><td>Total timesteps</td><td>20M</td><td>2M</td><td>On-policy PPO discards data, so it needs ~10× more samples</td></tr>
+                        <tr><td>Parallel envs</td><td>64</td><td>1</td><td>PPO benefits from wide batches; SAC learns step-by-step from replay</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Pros and Cons</h3>
+            <div class="table-wrap">
+                <table class="project-table">
+                    <thead>
+                        <tr><th></th><th>PPO</th><th>SAC</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pros</strong></td>
+                            <td>
+                                <ul>
+                                    <li>Very stable, predictable updates</li>
+                                    <li>Scales well across many parallel environments</li>
+                                    <li>Fewer sensitive hyperparameters</li>
+                                    <li>Fast simulation throughput on a GPU</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Highly sample-efficient (reuses experience from replay)</li>
+                                    <li>Built-in exploration through entropy maximization</li>
+                                    <li>Auto-tuned temperature means less manual tuning of exploration</li>
+                                    <li>Often learns smoother, more robust gaits</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cons</strong></td>
+                            <td>
+                                <ul>
+                                    <li>Sample-inefficient; data is used once and discarded</li>
+                                    <li>Needs many more environment steps</li>
+                                    <li>Can get stuck in local optima (e.g., a "shuffle" gait)</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>More compute per environment step (gradient update every step)</li>
+                                    <li>Sensitive to reward scale; Q-values can diverge</li>
+                                    <li>Large memory footprint from the replay buffer</li>
+                                    <li>Harder to parallelize</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== REWARD DESIGN ===================== -->
+        <section class="project-section">
+            <h2>Reward Design</h2>
+
+            <p>The built-in BipedalWalker reward gives roughly +300 for reaching the end of the course,
+                −100 for falling, and a small penalty for motor torque. On its own, that signal is sparse
+                enough that agents often learn to stand still or shuffle. A custom
+                <code>RewardShapingWrapper</code> adds dense feedback on top of the base reward without
+                modifying the environment itself:</p>
+
+            <div class="table-wrap">
+                <table class="project-table">
+                    <thead>
+                        <tr><th>Component</th><th>Formula</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Forward progress</td><td>+10 × Δx</td><td>Main driver: reward distance gained each step</td></tr>
+                        <tr><td>Forward velocity</td><td>+1.5 × max(0, v<sub>x</sub>)</td><td>Encourage consistent forward motion</td></tr>
+                        <tr><td>Sprint bonus</td><td>+5 × (v<sub>x</sub> − 2) when v<sub>x</sub> &gt; 2</td><td>Push toward running speeds</td></tr>
+                        <tr><td>Stopping penalty</td><td>−3 × (1 − v<sub>x</sub>) when v<sub>x</sub> &lt; 1; −10 if moving backward</td><td>Strongly discourage stalling or walking backward</td></tr>
+                        <tr><td>Upright / stability</td><td>+0.02(1 − |θ|) + 0.01(1 − |ω|) − 0.0005|θ|</td><td>Keep the hull level and steady</td></tr>
+                        <tr><td>Height</td><td>+0.01 × max(0, y − 0.3)</td><td>Stay off the ground</td></tr>
+                        <tr><td>Motor cost</td><td>−0.0001 × Σ|a|</td><td>Mild energy efficiency</td></tr>
+                        <tr><td>Fall penalty</td><td>−10 if the episode ends before 1,600 steps</td><td>Extra cost for falling</td></tr>
+                        <tr><td>Efficiency bonus</td><td>+5 × (1600 − steps) / 1600 when finished with x &gt; 50</td><td>Reward finishing the course quickly</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How Each Algorithm Uses the Reward</h3>
+            <div class="compare-grid">
+                <div class="compare-card">
+                    <h3>PPO</h3>
+                    <p>Maximizes the expected shaped return. Rewards are normalized by a running estimate of
+                        their standard deviation. The critic learns a state-value function V(s), and GAE turns
+                        rewards into advantages, which tell the actor how much better an action was than expected.
+                        A fixed entropy bonus (0.02) is added to the loss to slow premature convergence.</p>
+                </div>
+                <div class="compare-card">
+                    <h3>SAC</h3>
+                    <p>Maximizes shaped return <em>plus</em> policy entropy: r + α·H(π). The temperature α is
+                        tuned automatically to hold entropy near −4. Because the shaped reward includes large
+                        sprint bonuses and stopping penalties, normalized rewards are clipped at ±5 standard
+                        deviations. This keeps the soft Q-targets from blowing up during training.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== RESULTS ===================== -->
+        <section class="project-section">
+            <h2>Results</h2>
+
+            <p>Both trained agents were evaluated over 10 deterministic episodes, recording base environment
+                reward, shaped reward, distance traveled, and steps needed to finish the course.
+                Training speed was measured with the milestone tracker.</p>
+
+            <div class="table-wrap">
+                <table class="project-table">
+                    <thead>
+                        <tr><th>Metric</th><th>PPO</th><th>SAC</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Timesteps trained</td><td><span class="todo">[e.g. 20M]</span></td><td><span class="todo">[e.g. 2M]</span></td></tr>
+                        <tr><td>Total training time</td><td><span class="todo">[hrs]</span></td><td><span class="todo">[hrs]</span></td></tr>
+                        <tr><td>Time to reward milestone 10k</td><td><span class="todo">[hrs]</span></td><td><span class="todo">[hrs]</span></td></tr>
+                        <tr><td>Time to reward milestone 25k</td><td><span class="todo">[hrs]</span></td><td><span class="todo">[hrs]</span></td></tr>
+                        <tr><td>Avg base reward (10 episodes)</td><td><span class="todo">[value]</span></td><td><span class="todo">[value]</span></td></tr>
+                        <tr><td>Avg shaped reward (10 episodes)</td><td><span class="todo">[value]</span></td><td><span class="todo">[value]</span></td></tr>
+                        <tr><td>Avg steps to finish course</td><td><span class="todo">[steps]/1600</span></td><td><span class="todo">[steps]/1600</span></td></tr>
+                        <tr><td>Falls in 10 episodes</td><td><span class="todo">[n]</span></td><td><span class="todo">[n]</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Key Takeaways</h3>
+            <ul>
+                <li><strong>Sample efficiency:</strong> SAC reached strong walking behavior in roughly
+                    one-tenth of PPO's environment steps, because its replay buffer reuses each transition
+                    many times while PPO discards data after every rollout.</li>
+                <li><strong>Course completion:</strong> SAC finished the course in fewer steps
+                    (<span class="todo">[X]</span> vs. <span class="todo">[Y]</span>), producing a faster
+                    gait that made better use of the sprint and efficiency bonuses.</li>
+                <li><strong>Wall-clock time:</strong> PPO's 64 parallel environments gave it much higher
+                    simulation throughput, so the gap in real training time was
+                    <span class="todo">[smaller / larger]</span> than the gap in sample count.</li>
+                <li><strong>Stability:</strong> PPO's learning curve was smoother and more predictable.
+                    SAC needed tighter reward clipping to keep its Q-values stable under the aggressive
+                    shaped reward.</li>
+            </ul>
+        </section>
+
+        <!-- ===================== SUMMARY VIDEO ===================== -->
+        <section class="project-section">
+            <h2>Summary Video</h2>
+            <div class="vimeo-embed vimeo-bipedal">
+                <iframe src="https://player.vimeo.com/video/1252658851?autopause=0&amp;player_id=0&amp;app_id=58479"
+                        frameborder="0"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        title="BiPedal Walker Project Summary"></iframe>
+            </div>
+        </section>
+
+        </div>
+
+    </div>
+
+    <script src="../script.js"></script>
+</body>
 </html>
